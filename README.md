@@ -4,12 +4,19 @@ TinyWrap is a modern URL shortener built with React and Vite. It lets users shor
 
 ## Features
 
-- Shorten long URLs into compact links
-- Copy shortened URLs to the clipboard
-- Generate QR codes for shared links
-- View recent URLs in the dashboard
-- User authentication flow with login and signup pages
-- Redirect shortened URLs to their original destinations
+- Dark-first professional UI with a light/dark theme toggle
+- Shorten long URLs into compact links, with live URL validation
+- Custom aliases with real-time availability checks
+- Optional titles, tags and expiry dates per link
+- Bulk shortening (up to 50 URLs) with CSV export
+- Styled QR codes (color presets, custom color, size, error correction) with PNG download/copy
+- One-click sharing (copy, native share, X, LinkedIn, WhatsApp, email) and copy history
+- Dashboard with stat cards, click timeline and top links
+- Link management: search, status filter, sorting, pagination, selection, bulk delete, edit, pause, import/export (JSON)
+- Analytics page: totals, unique visitors, device/browser/referrer/country breakdowns and top visitors
+- User authentication flow with login, signup and password reset (email link, 1-hour expiry)
+- Security hardening: helmet headers, rate limiting, input validation, CSP/security headers on the frontend
+- Redirect shortened URLs to their original destinations, with friendly expired/disabled/not-found states
 
 ## Tech Stack
 
@@ -92,10 +99,19 @@ src/
 
 ## Notes
 
-This frontend expects a backend API that exposes URL shortening endpoints such as:
+This frontend expects the TinyWrap backend API (`url-shortener-server`), which exposes:
 
-- `POST /api/url/shorten`
-- `GET /api/url/`
+- `POST /api/url/shorten` — create a short link (optional `alias`, `title`, `tags`, `expiresAt`)
+- `POST /api/url/bulk-shorten` — shorten up to 50 URLs at once
+- `GET /api/url/` — paginated, searchable/filterable link list (`search`, `status`, `sort`, `page`, `limit`, `tag`)
+- `GET /api/url/overview` — dashboard stats, timeline, devices, referrers, top/recent links
+- `GET /api/url/analytics/:id` — per-link analytics (timeline, devices, browsers, referrers, countries, visitors)
+- `GET /api/url/check-alias/:alias` — custom alias availability
+- `PATCH /api/url/update` — edit title/tags/expiry/active state
+- `POST /api/url/delete` / `POST /api/url/bulk-delete` — delete one or many links
+- `GET /api/url/export` — export all links as JSON
+- `GET /:shortId` — resolve a short link (records click analytics)
+- `POST /api/auth/user/forgot-password` / `POST /api/auth/user/reset-password` — password reset via emailed token (requires `EMAIL_USER`/`EMAIL_PASS` on the backend)
 
 If your backend is not running, the app will not be able to generate or fetch short URLs.
 

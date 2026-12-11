@@ -1,26 +1,29 @@
-import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
-export const Loader = () => {
+export function Loader({ label = "Loading", className }) {
   return (
-    <div className="flex flex-col items-center space-y-4 p-6 text-gray-600">
-      {/* Title */}
-      <Skeleton className="h-6 w-48 rounded-md" />
-
-      {/* Input Field Skeleton */}
-      <Skeleton className="h-10 w-full max-w-md rounded-md" />
-
-      {/* Button Skeleton */}
-      <Skeleton className="h-10 w-32 rounded-md" />
-
-      {/* Shortened Link Skeleton */}
-      <Skeleton className="h-6 w-56 rounded-md" />
-
-      {/* List of recent links */}
-      <div className="w-full max-w-md space-y-2">
-        <Skeleton className="h-6 w-full rounded-md" />
-        <Skeleton className="h-6 w-3/4 rounded-md" />
-        <Skeleton className="h-6 w-2/3 rounded-md" />
+    <div className={cn("flex min-h-[40vh] flex-col items-center justify-center gap-4", className)}>
+      <div className="relative size-12">
+        <span className="absolute inset-0 rounded-full border-2 border-primary/15" />
+        <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-chart-1 border-r-chart-3" />
+        <span className="absolute inset-2 animate-pulse-glow rounded-full bg-gradient-to-br from-chart-1/30 to-chart-3/30 blur-sm" />
       </div>
+      <p className="text-sm font-medium text-muted-foreground">{label}…</p>
     </div>
   );
-};
+}
+
+export function PageLoader({ label = "Loading" }) {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="animate-pulse space-y-6">
+        <div className="h-8 w-56 rounded-lg bg-muted" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => <div key={i} className="h-28 rounded-2xl bg-muted" />)}
+        </div>
+        <div className="h-80 rounded-2xl bg-muted" />
+      </div>
+      <Loader label={label} className="-mt-24" />
+    </div>
+  );
+}
