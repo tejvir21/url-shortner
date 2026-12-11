@@ -11,8 +11,12 @@ export const encryptData = (data) => {
 };
 
 export const decryptData = (encryptedData) => {
-    if (!encryptData || encryptData === null) return null
-  const bytes = CryptoJS.AES.decrypt(encryptedData, secretKey);
-  const originalData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-  return originalData;
+  if (!encryptedData) return null;
+  try {
+    const bytes = CryptoJS.AES.decrypt(encryptedData, secretKey);
+    const originalData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+    return originalData || null;
+  } catch {
+    return null;
+  }
 };
